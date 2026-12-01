@@ -8,7 +8,7 @@
 
 #define MS(n) ((u64)(n) * 1000000)
 #define POLICY_ERROR MAKERESULT(Module_Libnx, LibnxError_BadInput)
-#define LOG_PATH "sdmc:/switch/lcd-white.log"
+#define LOG_PATH "sdmc:/switch/lcd-white-nx.log"
 
 enum { CLOCKS = SysClkModule_EnumMax, RATE_CAP = 64 };
 static const PcvModule modules[CLOCKS] = { PcvModule_CpuBus, PcvModule_GPU, PcvModule_EMC };
@@ -558,7 +558,7 @@ static Result run(void)
 {
     u32 hos = hosversionGet();
     u64 program_id = 0, atmosphere = 0, hardware = UINT64_MAX;
-    log_line("LCD White 1.0.0 HOS=%u.%u.%u libnx=%s loader=%.*s",
+    log_line("LCD White NX 1.0.0 HOS=%u.%u.%u libnx=%s loader=%.*s",
         HOSVER_MAJOR(hos), HOSVER_MINOR(hos), HOSVER_MICRO(hos), BUILD_LIBNX,
         (int)(envGetLoaderInfoSize() < 128 ? envGetLoaderInfoSize() : 128),
         envGetLoaderInfo() ? envGetLoaderInfo() : "");
@@ -721,7 +721,7 @@ int main(void)
         /* On-screen text would be ambiguous with the white workload. Report before any changes. */
         fatalThrow(POLICY_ERROR);
     }
-    log_line("\n--- LCD White session ---");
+    log_line("\n--- LCD White NX session ---");
     Result rc = run();
     bool display_ok = restore_display();
     bool clocks_ok = restore_clocks();
