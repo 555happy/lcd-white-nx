@@ -1,6 +1,6 @@
 # LCD White
 
-Nintendo Switchの本体液晶を最大輝度で白点灯するHomebrewです。実機で動作確認済みです。
+Nintendo Switchの本体液晶を最大輝度で白点灯するHomebrewです。
 
 1. [lcd-white.nro](./lcd-white.nro) をSDカードの `/switch/` にコピーします。
 2. AtmosphèreでAlbumを開き、**LCD White** を起動します。純正ドックに挿したままでも起動できます。
